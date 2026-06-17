@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "whatsapp-web.js": "^1.26.2",
-    "qrcode-terminal": "^0.12.0",
+    "qrcode": "^1.5.3",
     "groq-sdk": "^1.2.1",
     "dotenv": "^17.4.2"
   }

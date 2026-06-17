@@ -1,5 +1,7 @@
 const { Client, LocalAuth } = require('whatsapp-web.js');
-const qrcode = require('qrcode-terminal');
+const QRCode = require('qrcode');
+const fs = require('fs');
+const path = require('path');
 const { Groq } = require('groq-sdk');
 require('dotenv').config();
 
@@ -44,10 +46,26 @@ const client = new Client({
   }
 });
 
-client.on('qr', (qr) => {
-  qrcode.generate(qr, { small: true });
-  console.log('📱 Scanne ce QR code avec ton WhatsApp');
+client.on('qr', async (qr) => {
+  try {
+    const qrPath = path.join('/tmp', 'whatsapp-qr.png');
+    await QRCode.toFile(qrPath, qr, {
+      errorCorrectionLevel: 'H',
+      type: 'image/png',
+      width: 300,
+      margin: 1,
+      color: {
+        dark: '#000000',
+        light: '#FFFFFF'
+      }
+    });
+    console.log(`✅ QR code saved to: ${qrPath}`);
+    console.log('📱 Scanne ce QR code avec ton WhatsApp');
+  } catch (error) {
+    console.error('❌ Error generating QR code:', error);
+  }
 });
+
 
 client.on('ready', () => {
   console.log('✅ Bot Rayane avec Groq API prêt sur Railway !');
