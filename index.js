@@ -5,7 +5,7 @@ require('dotenv').config();
 
 // Initialiser Groq avec la clé API
 const groq = new Groq({
-  apiKey: process.env.GROQ_API_KEY || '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',
+  apiKey: process.env.GROQ_API_KEY,
 });
 
 // Contexte système pour Rayane
@@ -35,9 +35,12 @@ INSTRUCTIONS:
 const client = new Client({
   authStrategy: new LocalAuth(),
   puppeteer: {
-    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox'],
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+    ],
   }
 });
 
@@ -47,7 +50,7 @@ client.on('qr', (qr) => {
 });
 
 client.on('ready', () => {
-  console.log('✅ Bot Rayane avec Groq API prêt !');
+  console.log('✅ Bot Rayane avec Groq API prêt sur Railway !');
 });
 
 client.on('message', async (msg) => {
