@@ -2,7 +2,7 @@ FROM node:22-slim
 
 # Install Chromium and required system dependencies for Puppeteer
 RUN apt-get update && apt-get install -y \
-    chromium-browser \
+    chromium \
     libglib2.0-0 \
     libx11-6 \
     libx11-xcb1 \
